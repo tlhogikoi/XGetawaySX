@@ -11,6 +11,8 @@ from urllib.request import Request, urlopen
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "").strip().rstrip("/")
 FRONTEND_BASE_URL = os.environ.get("FRONTEND_BASE_URL", "").strip().rstrip("/")
+VERCEL_API_BYPASS_SECRET = os.environ.get("VERCEL_API_BYPASS_SECRET", "").strip()
+VERCEL_FRONTEND_BYPASS_SECRET = os.environ.get("VERCEL_FRONTEND_BYPASS_SECRET", "").strip()
 TIMEOUT_SECONDS = 20
 
 API_ENDPOINTS = (
@@ -29,14 +31,20 @@ FRONTEND_PATHS = (
 )
 
 
-def fetch(url: str) -> tuple[int, bytes]:
-    request = Request(url, headers={"Accept": "application/json, text/html"})
+def fetch(url: str, bypass_secret: str = "") -> tuple[int, bytes]:
+    headers = {"Accept": "application/json, text/html"}
+    if bypass_secret:
+        # Vercel checks this header before forwarding the request to the deployment.
+        headers["x-vercel-protection-bypass"] = bypass_secret
+    request = Request(url, headers=headers)
     try:
         with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
             return response.status, response.read()
     except HTTPError as error:
         body = error.read()
-        raise RuntimeError(f"HTTP {error.code} from {url}: {body[:300].decode('utf-8', 'replace')}") from error
+        raise RuntimeError(
+            f"HTTP {error.code} from {url}: {body[:300].decode('utf-8', 'replace')}"
+        ) from error
     except (URLError, TimeoutError) as error:
         raise RuntimeError(f"Could not reach {url}: {error}") from error
 
@@ -44,10 +52,15 @@ def fetch(url: str) -> tuple[int, bytes]:
 def check_api() -> list[str]:
     if not API_BASE_URL.startswith(("https://", "http://")):
         raise RuntimeError("Set API_BASE_URL to the staging API origin.")
+    if not VERCEL_API_BYPASS_SECRET:
+        raise RuntimeError(
+            "Missing GitHub Actions secret VERCEL_API_BYPASS_SECRET. "
+            "Add the API project's Vercel protection bypass secret before running this workflow."
+        )
     passed: list[str] = []
     for label, path in API_ENDPOINTS:
         url = API_BASE_URL + path
-        status, body = fetch(url)
+        status, body = fetch(url, VERCEL_API_BYPASS_SECRET)
         if not 200 <= status < 300:
             raise RuntimeError(f"{label}: expected 2xx, received {status}")
         try:
@@ -77,9 +90,14 @@ def check_frontend() -> list[str]:
         return []
     if not FRONTEND_BASE_URL.startswith(("https://", "http://")):
         raise RuntimeError("FRONTEND_BASE_URL must be an HTTP(S) origin.")
+    if not VERCEL_FRONTEND_BYPASS_SECRET:
+        raise RuntimeError(
+            "Missing GitHub Actions secret VERCEL_FRONTEND_BYPASS_SECRET. "
+            "Add the frontend project's Vercel protection bypass secret before testing frontend routes."
+        )
     passed: list[str] = []
     for path in FRONTEND_PATHS:
-        status, _ = fetch(FRONTEND_BASE_URL + path)
+        status, _ = fetch(FRONTEND_BASE_URL + path, VERCEL_FRONTEND_BYPASS_SECRET)
         if not 200 <= status < 300:
             raise RuntimeError(f"frontend {path}: expected 2xx, received {status}")
         print(f"PASS frontend {path}: HTTP {status}")
