@@ -109,23 +109,23 @@ function HeroSlideshow() {
 
 export default function App() {
   const pathname = window.location.pathname;
-  if (/^\\/(about|services|trips|contact)\\/?$/.test(pathname)) return <SitePages />;
+  if (/^\/(about|services|trips|contact)\/?$/.test(pathname)) return <SitePages />;
   if (pathname === "/privacy-centre" || pathname === "/privacy-centre/") return <PrivacyCentre />;
-  if (/^\\/(faq|booking-process|cancellation-policy|privacy)\\/?$/.test(pathname)) return <HelpPages />;
+  if (/^\/(faq|booking-process|cancellation-policy|privacy)\/?$/.test(pathname)) return <HelpPages />;
   if (pathname === "/gallery" || pathname === "/gallery/") return <GalleryExplorePage />;
   if (pathname === "/staff/gallery/editorial" || pathname === "/staff/gallery/editorial/") return <GalleryEditorialDashboard />;
-  const galleryStoryMatch = pathname.match(/^\\/gallery\\/stories\\/(\\d+)\\/?$/);
+  const galleryStoryMatch = pathname.match(/^\/gallery\/stories\/(\d+)\/?$/);
   if (galleryStoryMatch) return <GalleryStoryDetailPage storyId={galleryStoryMatch[1]} />;
   if (pathname === "/account" || pathname === "/account/") return <CustomerAccount />;
   if (pathname === "/wishlist" || pathname === "/wishlist/") return <WishlistPage accessToken={sessionStorage.getItem("xgs_access")} />;
   if (pathname === "/partner/onboarding" || pathname === "/partner/onboarding/") return sessionStorage.getItem("xgs_access") ? <PartnerVerificationWorkspace accessToken={sessionStorage.getItem("xgs_access") || ""} /> : <main className="site-shell"><section className="intro-section"><div><p className="eyebrow">PARTNER CENTRE</p><h2>Sign in to continue</h2><p className="intro-copy">Please sign in to access your partner verification application.</p><a className="primary-button" href="/account">Go to account</a></div></section></main>;
   if (pathname === "/staff/partner/onboarding" || pathname === "/staff/partner/onboarding/") return sessionStorage.getItem("xgs_access") ? <PartnerVerificationWorkspace accessToken={sessionStorage.getItem("xgs_access") || ""} staffMode /> : <main className="site-shell"><section className="intro-section"><div><h2>Staff sign-in required</h2><a className="primary-button" href="/account">Go to account</a></div></section></main>;
   if (pathname === "/partner/gallery" || pathname === "/partner/gallery/") return <GalleryStoryEditor />;
-  const destinationMatch = pathname.match(/^\\/destinations\\/([^/]+)\\/?$/);
+  const destinationMatch = pathname.match(/^\/destinations\/([^/]+)\/?$/);
   if (destinationMatch || pathname === "/destinations" || pathname === "/destinations/") return <DestinationExplorer />;
-  const collectionMatch = pathname.match(/^\\/collections\\/([^/]+)\\/?$/);
+  const collectionMatch = pathname.match(/^\/collections\/([^/]+)\/?$/);
   if (collectionMatch) return <DestinationExplorer />;
-  const partnerMatch = pathname.match(/^\\/partners\\/([^/]+)\\/?$/);
+  const partnerMatch = pathname.match(/^\/partners\/([^/]+)\/?$/);
   if (partnerMatch) return <PublicPartnerProfile slug={decodeURIComponent(partnerMatch[1])} />;
 
   return (
