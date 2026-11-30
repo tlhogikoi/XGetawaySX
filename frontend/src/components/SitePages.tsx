@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowRight, Compass, Globe2, HeartHandshake, Mail, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, Globe2, Heart, HeartHandshake, Mail, MapPin, Palette, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 import "./site-pages.css";
 
 type PageKey = "about" | "services" | "trips" | "contact";
@@ -12,8 +12,8 @@ const page = (): PageKey => {
 const pageContent = {
   about: {
     eyebrow: "OUR STORY",
-    title: "Travel should feel personal.",
-    intro: "XGetawaySX is being built to make discovering places, planning escapes and connecting with local tourism businesses feel more considered and more human.",
+    title: "We created the journeys we wanted to take.",
+    intro: "XGetawaySX began with a simple desire to explore — and the realisation that the best journeys can bring together people, cultures and perspectives that might never otherwise meet.",
   },
   services: {
     eyebrow: "HOW WE HELP",
@@ -79,9 +79,51 @@ function PageHero({ current }: { current: PageKey }) {
 }
 
 function AboutPage() {
-  return <><section className="site-pages-split"><div><p className="site-pages-eyebrow">THE IDEA</p><h2>More than a place to stay.</h2></div><div><p>XGetawaySX brings travel discovery, local experiences and managed getaway planning into one evolving platform. The goal is to help travellers find options that fit the reason they want to get away—not simply browse a list of places.</p><p>We are starting in South Africa, with an ambition to grow thoughtfully into international travel as the platform, provider network and operating processes mature.</p></div></section>
-  <section className="site-pages-values"><article><span>01 / DISCOVER</span><h3>Explore with curiosity.</h3><p>Find destinations and experiences through useful guides and participating providers.</p></article><article><span>02 / CONNECT</span><h3>Keep people at the centre.</h3><p>Support direct provider relationships and human help where the service is available.</p></article><article><span>03 / EXPERIENCE</span><h3>Make the journey count.</h3><p>Build getaways around shared moments, culture, rest, adventure and discovery.</p></article></section>
-  <section className="site-pages-note"><MapPin size={22}/><div><h2>Starting locally. Thinking globally.</h2><p>Our first operating focus is South Africa. International expansion will follow only as provider coverage, support and booking operations are ready.</p></div></section></>;
+  const pillars = [
+    { icon: UsersRound, number: "01", title: "Connection", text: "Bringing together people from different cultures, beliefs, generations and walks of life through shared journeys." },
+    { icon: Palette, number: "02", title: "Art & culture", text: "Experiencing the music, food, art, fashion, heritage, traditions and creative expression that give every place its character." },
+    { icon: Compass, number: "03", title: "Discovery", text: "Exploring beyond familiar surroundings — from a nearby weekend escape to a journey across borders." },
+    { icon: BookOpen, number: "04", title: "Learning & perspective", text: "Making room for meaningful conversations, curiosity and the chance to see the world through someone else's eyes." },
+    { icon: Sparkles, number: "05", title: "Innovation", text: "Using AI and thoughtful technology to make discovering, shaping and personalising travel easier." },
+  ];
+  return <>
+    <section className="about-origin">
+      <div className="about-origin-copy">
+        <p className="site-pages-eyebrow">IT STARTED WITH A FEELING</p>
+        <h2>The journey began before the first trip.</h2>
+        <p>I wanted to travel. To see new places, take spontaneous trips and experience more of the world. But the people around me didn't always share that same enthusiasm. The desire was there; finding people who wanted to go was the difficult part.</p>
+        <p>So instead of waiting for the right company, I decided to create the opportunity I was looking for. A space where people who love exploring could find one another, travel together and make room for new friendships and unexpected conversations.</p>
+        <p className="about-origin-emphasis">That idea became XGetawaySX.</p>
+      </div>
+      <div className="about-origin-image">
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=85" alt="Friends sharing a moment together outdoors" loading="lazy"/>
+        <span>Different stories. One shared journey.</span>
+      </div>
+    </section>
+    <section className="about-belief">
+      <p className="site-pages-eyebrow">WHAT WE BELIEVE</p>
+      <h2>Travel is about more than where you go.</h2>
+      <p>A weekend away in your own country can be just as meaningful as travelling across the world. It can introduce you to a new place, a different way of life, a new friend or an idea that stays with you long after you return.</p>
+      <p>We want to create opportunities for people who may never have crossed paths to share a table, a road, a trail, a story or simply a conversation. You don't need an established travel group to experience the world. Sometimes, you just need an open mind and a willingness to go.</p>
+    </section>
+    <section className="about-pillars">
+      <div className="about-section-heading"><div><p className="site-pages-eyebrow">THE PHILOSOPHY</p><h2>Five ideas at the heart of every journey.</h2></div><p>These principles shape the experiences we seek to create — and the platform we are building around them.</p></div>
+      <div className="about-pillar-grid">{pillars.map(({icon: Icon,number,title,text})=><article key={number}><div className="about-pillar-icon"><Icon size={22}/></div><span>{number} / OUR PILLARS</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+    </section>
+    <section className="about-culture">
+      <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=1200&q=85" alt="A vibrant cultural festival with people celebrating" loading="lazy"/>
+      <div><p className="site-pages-eyebrow">ART, CULTURE & HUMAN EXPRESSION</p><h2>Every place has a story. Every culture has a voice.</h2><p>From traditional music and dance to contemporary art, local cuisine, architecture, fashion, heritage and community traditions, we want our journeys to go beyond sightseeing.</p><p>We encourage travellers to engage with local culture respectfully, appreciate different forms of expression and discover the shared human experiences that connect us.</p></div>
+    </section>
+    <section className="about-evolution">
+      <div className="about-evolution-icon"><Sparkles size={25}/></div>
+      <div><p className="site-pages-eyebrow">WHERE THE VISION IS GOING</p><h2>Human connection, enhanced by intelligent technology.</h2><p>As the idea grew, so did the possibilities. We saw how AI could help people turn a travel idea into a more personal journey — making it easier to discover destinations, explore experiences and receive recommendations shaped around their interests.</p><p>Technology is here to support the experience, not replace the human connections that inspired XGetawaySX.</p></div>
+    </section>
+    <section className="about-future">
+      <div><p className="site-pages-eyebrow">STARTING LOCALLY. THINKING GLOBALLY.</p><h2>From local escapes to a world of possibilities.</h2><p>Our journey starts in South Africa, celebrating the extraordinary places, people and cultures close to home. As our community and trusted provider network grow, so will our horizons.</p></div>
+      <div className="about-future-quote"><Heart size={25}/><blockquote>Sometimes the best part of travelling isn't where you go, but who you meet along the way.</blockquote><span>XGETAWAYSX · TRAVEL THROUGH US.</span></div>
+    </section>
+    <section className="about-cta"><div><p className="site-pages-eyebrow">YOUR STORY CAN BE PART OF OURS</p><h2>Come curious. Leave with stories.</h2><p>Find your next experience, explore somewhere new and meet people who are just as ready to discover.</p></div><a className="site-pages-primary" href="/trips/">Explore getaway experiences <ArrowRight size={16}/></a></section>
+  </>;
 }
 
 function ServicesPage() {
