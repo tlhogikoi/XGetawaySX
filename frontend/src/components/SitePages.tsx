@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Compass, Globe2, Heart, HeartHandshake, Mail, Palette, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 import "./site-pages.css";
 
@@ -59,7 +59,7 @@ function Shell({ children }: { children: ReactNode }) {
     <header className="site-pages-nav">
       <a className="site-pages-brand" href="/" aria-label="XGetawaySX home"><span>X</span>GETAWAYS<span>X</span></a>
       <nav aria-label="Main navigation">
-        <a href="/about/">About</a><a href="/services/">Services</a><a href="/trips/">Trips</a><a href="/destinations/">Destinations</a><a href="/gallery/">Gallery</a>
+        <a href="/about/" aria-current={current === "about" ? "page" : undefined}>About</a><a href="/services/" aria-current={current === "services" ? "page" : undefined}>Services</a><a href="/trips/" aria-current={current === "trips" ? "page" : undefined}>Trips</a><a href="/destinations/">Destinations</a><a href="/gallery/">Gallery</a>
       </nav>
       <a className="site-pages-account" href="/account/">My account <ArrowRight size={15}/></a>
     </header>
@@ -140,5 +140,32 @@ function ContactPage() {
 
 export default function SitePages() {
   const current = page();
+  useEffect(() => {
+    const metadata = {
+      about: { title: "About XGetawaySX | Travel Through Us", description: "Discover the story and philosophy behind XGetawaySX: connection, art and culture, discovery, learning and thoughtful travel technology." },
+      services: { title: "Travel Services | XGetawaySX", description: "Explore how XGetawaySX is being built to help travellers discover places, plan personal getaways and connect with trusted tourism providers." },
+      trips: { title: "Getaway Experiences | XGetawaySX", description: "Explore XGetawaySX getaway categories, from culture and adventure to family escapes, wellness, road trips and solo discovery." },
+      contact: { title: "Contact XGetawaySX | Travel Through Us", description: "Connect with XGetawaySX about traveller enquiries, getaway planning and tourism partnership opportunities." },
+    }[current];
+    document.title = metadata.title;
+    let description = document.querySelector('meta[name="description"]');
+    if (!description) {
+      description = document.createElement("meta");
+      description.setAttribute("name", "description");
+      document.head.appendChild(description);
+    }
+    description.setAttribute("content", metadata.description);
+    const setMeta = (property: string, content: string) => {
+      let tag = document.querySelector(`meta[property="${property}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute("property", property);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute("content", content);
+    };
+    setMeta("og:title", metadata.title);
+    setMeta("og:description", metadata.description);
+  }, [current]);
   return <Shell><PageHero current={current}/><div className="site-pages-content">{current === "about" ? <AboutPage/> : current === "services" ? <ServicesPage/> : current === "trips" ? <TripsPage/> : <ContactPage/>}</div></Shell>;
 }
