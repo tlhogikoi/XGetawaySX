@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowRight, BookOpen, Compass, Globe2, Heart, HeartHandshake, Mail, MapPin, Palette, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, Globe2, Heart, HeartHandshake, Mail, Palette, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 import "./site-pages.css";
 
 type PageKey = "about" | "services" | "trips" | "contact";
