@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import GalleryPartnerGrid from "./components/GalleryPartnerGrid";
 import GalleryExplorePage from "./components/GalleryExplorePage";
 import GalleryStoryDetailPage from "./components/GalleryStoryDetailPage";
@@ -23,25 +24,108 @@ const categories = [
   "Solo Travel & Self-Discovery",
 ];
 
+const heroSlides = [
+  { title: "Beach & Island Escapes", caption: "Find your space beside the water.", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85", position: "center 54%" },
+  { title: "Safari & Wildlife", caption: "Get closer to the wild.", image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2000&q=85", position: "center 48%" },
+  { title: "Adventure & Outdoors", caption: "Take the scenic route. Find a new view.", image: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=2000&q=85", position: "center 52%" },
+  { title: "City & Culture", caption: "Discover the stories behind every destination.", image: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85", position: "center 55%" },
+  { title: "Luxury & Romantic Retreats", caption: "Make time for something special.", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2000&q=85", position: "center 55%" },
+  { title: "Road Trips & Group Getaways", caption: "Good company. New places. Shared memories.", image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2000&q=85", position: "center 55%" },
+];
+
+function HeroSlideshow() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const showSlide = (index: number) => setActiveSlide((index + heroSlides.length) % heroSlides.length);
+  const active = heroSlides[activeSlide];
+
+  return (
+    <section
+      className="hero hero-slideshow"
+      id="discover"
+      aria-label="Discover getaway experiences"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+      }}
+    >
+      <div className="hero-slides" aria-hidden="true">
+        {heroSlides.map((slide, index) => (
+          <img
+            className={`hero-slide-image${index === activeSlide ? " is-active" : ""}`}
+            key={slide.title}
+            src={slide.image}
+            alt=""
+            style={{ objectPosition: slide.position }}
+            loading={index === 0 ? "eager" : "lazy"}
+          />
+        ))}
+      </div>
+      <div className="hero-shade" aria-hidden="true" />
+      <div className="hero-content">
+        <p className="eyebrow"><Globe2 size={15} /> SOUTH AFRICA, OPEN TO DISCOVERY</p>
+        <p className="hero-category" aria-live="polite">{active.title}<span>{active.caption}</span></p>
+        <h1>Escape the ordinary.<br /><span>Experience more.</span></h1>
+        <p className="hero-copy">Your next unforgettable getaway is closer than you think.</p>
+        <div className="hero-actions"><a className="primary-button" href="#trips">Explore trips <ArrowRight size={17} /></a><a className="secondary-button" href="/account">Plan your getaway</a></div>
+      </div>
+      <div className="hero-controls" aria-label="Choose a getaway background">
+        <div className="hero-dots">
+          {heroSlides.map((slide, index) => (
+            <button
+              key={slide.title}
+              type="button"
+              className={index === activeSlide ? "hero-dot is-active" : "hero-dot"}
+              aria-label={`Show ${slide.title}`}
+              aria-pressed={index === activeSlide}
+              onClick={() => showSlide(index)}
+            />
+          ))}
+        </div>
+        <button
+          className="hero-pause"
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+          aria-label={paused ? "Resume background slideshow" : "Pause background slideshow"}
+        >
+          {paused ? "PLAY" : "PAUSE"}
+        </button>
+      </div>
+      <div className="hero-foot"><span>TRAVEL THROUGH US.</span><span>DISCOVER. ESCAPE. EXPERIENCE.</span></div>
+    </section>
+  );
+}
+
 export default function App() {
   const pathname = window.location.pathname;
-  if (/^\/(about|services|trips|contact)\/?$/.test(pathname)) return <SitePages />;
+  if (/^\\/(about|services|trips|contact)\\/?$/.test(pathname)) return <SitePages />;
   if (pathname === "/privacy-centre" || pathname === "/privacy-centre/") return <PrivacyCentre />;
-  if (/^\/(faq|booking-process|cancellation-policy|privacy)\/?$/.test(pathname)) return <HelpPages />;
+  if (/^\\/(faq|booking-process|cancellation-policy|privacy)\\/?$/.test(pathname)) return <HelpPages />;
   if (pathname === "/gallery" || pathname === "/gallery/") return <GalleryExplorePage />;
   if (pathname === "/staff/gallery/editorial" || pathname === "/staff/gallery/editorial/") return <GalleryEditorialDashboard />;
-  const galleryStoryMatch = pathname.match(/^\/gallery\/stories\/(\d+)\/?$/);
+  const galleryStoryMatch = pathname.match(/^\\/gallery\\/stories\\/(\\d+)\\/?$/);
   if (galleryStoryMatch) return <GalleryStoryDetailPage storyId={galleryStoryMatch[1]} />;
   if (pathname === "/account" || pathname === "/account/") return <CustomerAccount />;
   if (pathname === "/wishlist" || pathname === "/wishlist/") return <WishlistPage accessToken={sessionStorage.getItem("xgs_access")} />;
   if (pathname === "/partner/onboarding" || pathname === "/partner/onboarding/") return sessionStorage.getItem("xgs_access") ? <PartnerVerificationWorkspace accessToken={sessionStorage.getItem("xgs_access") || ""} /> : <main className="site-shell"><section className="intro-section"><div><p className="eyebrow">PARTNER CENTRE</p><h2>Sign in to continue</h2><p className="intro-copy">Please sign in to access your partner verification application.</p><a className="primary-button" href="/account">Go to account</a></div></section></main>;
   if (pathname === "/staff/partner/onboarding" || pathname === "/staff/partner/onboarding/") return sessionStorage.getItem("xgs_access") ? <PartnerVerificationWorkspace accessToken={sessionStorage.getItem("xgs_access") || ""} staffMode /> : <main className="site-shell"><section className="intro-section"><div><h2>Staff sign-in required</h2><a className="primary-button" href="/account">Go to account</a></div></section></main>;
   if (pathname === "/partner/gallery" || pathname === "/partner/gallery/") return <GalleryStoryEditor />;
-  const destinationMatch = pathname.match(/^\/destinations\/([^/]+)\/?$/);
+  const destinationMatch = pathname.match(/^\\/destinations\\/([^/]+)\\/?$/);
   if (destinationMatch || pathname === "/destinations" || pathname === "/destinations/") return <DestinationExplorer />;
-  const collectionMatch = pathname.match(/^\/collections\/([^/]+)\/?$/);
+  const collectionMatch = pathname.match(/^\\/collections\\/([^/]+)\\/?$/);
   if (collectionMatch) return <DestinationExplorer />;
-  const partnerMatch = pathname.match(/^\/partners\/([^/]+)\/?$/);
+  const partnerMatch = pathname.match(/^\\/partners\\/([^/]+)\\/?$/);
   if (partnerMatch) return <PublicPartnerProfile slug={decodeURIComponent(partnerMatch[1])} />;
 
   return (
@@ -51,14 +135,7 @@ export default function App() {
         <nav aria-label="Main navigation"><a href="/about/">About</a><a href="/trips/">Trips</a><a href="/services/">Services</a><a href="#partner-discovery">Partners</a><a href="#destinations">Destinations</a><a href="/gallery/">Gallery</a><a href="/contact/">Contact</a></nav>
         <a className="nav-cta" href="/account">My account <ArrowRight size={16} /></a>
       </header>
-      <section className="hero" id="discover">
-        <div className="hero-glow" aria-hidden="true" />
-        <p className="eyebrow"><Globe2 size={15} /> SOUTH AFRICA, OPEN TO DISCOVERY</p>
-        <h1>Escape the ordinary.<br /><span>Experience more.</span></h1>
-        <p className="hero-copy">Your next unforgettable getaway is closer than you think.</p>
-        <div className="hero-actions"><a className="primary-button" href="#trips">Explore trips <ArrowRight size={17} /></a><a className="secondary-button" href="/account">Plan your getaway</a></div>
-        <div className="hero-foot"><span>TRAVEL THROUGH US.</span><span>DISCOVER. ESCAPE. EXPERIENCE.</span></div>
-      </section>
+      <HeroSlideshow />
       <section className="intro-section" id="about">
         <div><p className="eyebrow">A DIFFERENT WAY TO GET AWAY</p><h2>Find the place.<br />Make the story.</h2></div>
         <p className="intro-copy">Discover destinations, accommodation and experiences. Plan your own escape or let XGetawaySX help shape a getaway around what matters to you.</p>
