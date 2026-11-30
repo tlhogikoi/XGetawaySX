@@ -17,11 +17,18 @@ import "./components/destination-explorer.css";
 import { ArrowRight, Compass, Globe2, Heart, MapPin } from "lucide-react";
 
 const categories = [
-  "Romance & Couples", "Wellness & Rejuvenation", "Adventure & Exploration",
-  "Family & Togetherness", "Heritage & Culture", "Business Class",
-  "Friends & Social Getaways", "Luxury & Exclusive Escapes", "Road Trips & Discovery",
-  "Seasonal & Holiday Specials", "Group Adventures & Shared Experiences",
-  "Solo Travel & Self-Discovery",
+  { title: "Romance & Couples", text: "Make time for two.", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85", position: "center 48%" },
+  { title: "Wellness & Rejuvenation", text: "Slow down. Feel renewed.", image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85", position: "center 50%" },
+  { title: "Adventure & Exploration", text: "Find your next great view.", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85", position: "center 50%" },
+  { title: "Family & Togetherness", text: "More moments, shared.", image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85", position: "center 45%" },
+  { title: "Heritage & Culture", text: "Discover stories and traditions.", image: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=85", position: "center 50%" },
+  { title: "Business Class", text: "Connect beyond the boardroom.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85", position: "center 50%" },
+  { title: "Friends & Social Getaways", text: "Good company. New memories.", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85", position: "center 45%" },
+  { title: "Luxury & Exclusive Escapes", text: "A little extraordinary.", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85", position: "center 50%" },
+  { title: "Road Trips & Discovery", text: "Let the journey surprise you.", image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=85", position: "center 50%" },
+  { title: "Seasonal & Holiday Specials", text: "Find a reason to get away.", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85", position: "center 50%" },
+  { title: "Group Adventures & Shared Experiences", text: "Explore more, together.", image: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85", position: "center 52%" },
+  { title: "Solo Travel & Self-Discovery", text: "Take the trip your way.", image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85", position: "center 50%" },
 ];
 
 const heroSlides = [
@@ -142,7 +149,7 @@ export default function App() {
       </section>
       <section className="category-section" id="trips">
         <div className="section-heading"><div><p className="eyebrow">FIND YOUR KIND OF ESCAPE</p><h2>Explore by experience</h2></div><a href="/account">Start planning <ArrowRight size={16} /></a></div>
-        <div className="category-grid">{categories.map((category,index)=><article className="category-card" key={category}><span className="category-number">{String(index+1).padStart(2,"0")}</span><h3>{category}</h3><ArrowRight className="category-arrow" size={18} /></article>)}</div>
+        <div className="category-grid">{categories.map((category,index)=><a className="category-card" key={category.title} href="/trips/" aria-label={`Explore ${category.title} getaways`} style={{ backgroundImage: `linear-gradient(180deg,rgba(7,25,43,.12) 0%,rgba(7,25,43,.22) 34%,rgba(7,25,43,.88) 100%),url("${category.image}")`, backgroundPosition: `center, ${category.position}` }}><span className="category-number">{String(index+1).padStart(2,"0")} <span>GETAWAY STYLE</span></span><div className="category-card-copy"><h3>{category.title}</h3><p>{category.text}</p></div><span className="category-arrow"><ArrowRight size={18}/></span></a>)}</div>
       </section>
       <section className="feature-band" id="partners">
         <div className="feature-icon"><Compass size={26} /></div>
