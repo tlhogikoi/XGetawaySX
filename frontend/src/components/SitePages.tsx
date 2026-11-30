@@ -54,7 +54,7 @@ const tripTypes = [
   ["12", "Road trips & discovery", "Flexible journeys that make the route part of the experience."],
 ];
 
-function Shell({ children }: { children: ReactNode }) {
+function Shell({ children, current }: { children: ReactNode; current: PageKey }) {
   return <main className="site-pages">
     <header className="site-pages-nav">
       <a className="site-pages-brand" href="/" aria-label="XGetawaySX home"><span>X</span>GETAWAYS<span>X</span></a>
@@ -167,5 +167,5 @@ export default function SitePages() {
     setMeta("og:title", metadata.title);
     setMeta("og:description", metadata.description);
   }, [current]);
-  return <Shell><PageHero current={current}/><div className="site-pages-content">{current === "about" ? <AboutPage/> : current === "services" ? <ServicesPage/> : current === "trips" ? <TripsPage/> : <ContactPage/>}</div></Shell>;
+  return <Shell current={current}><PageHero current={current}/><div className="site-pages-content">{current === "about" ? <AboutPage/> : current === "services" ? <ServicesPage/> : current === "trips" ? <TripsPage/> : <ContactPage/>}</div></Shell>;
 }
