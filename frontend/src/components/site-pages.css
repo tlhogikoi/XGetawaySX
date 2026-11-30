@@ -52,3 +52,37 @@
  .about-future{padding:55px 0}
  .about-cta{align-items:flex-start;flex-direction:column;padding:27px}
 }
+
+
+/* Image-led getaway category cards */
+.site-pages-trip-grid article{
+  position:relative;
+  isolation:isolate;
+  min-height:310px;
+  justify-content:flex-end;
+  overflow:hidden;
+  padding:25px;
+  border:0;
+  border-radius:5px;
+  background-color:#17364b;
+  background-size:cover;
+  background-repeat:no-repeat;
+  color:#fff;
+  box-shadow:0 8px 24px rgba(16,43,70,.12);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.site-pages-trip-grid article:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 30px rgba(16,43,70,.2);
+}
+.site-pages-trip-grid article>span{color:#8ce6dc;font-weight:900;letter-spacing:1.5px}
+.site-pages-trip-grid h3{margin:10px 0 7px;color:#fff;font-size:21px;line-height:1.2}
+.site-pages-trip-grid p{max-width:330px;margin:0 0 18px;color:#e0eaed;font-size:13px;line-height:1.65}
+.site-pages-trip-grid a{color:#8ce6dc}
+@media(max-width:760px){
+  .site-pages-trip-grid article{min-height:270px;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-pages-trip-grid article{transition:none}
+  .site-pages-trip-grid article:hover{transform:none}
+}
