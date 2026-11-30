@@ -26,10 +26,8 @@ jobs:
       DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL_UNPOOLED }}
       DJANGO_DEBUG: "False"
     steps:
-      - name: Check out source
+      - name: Check out the workflow's exact revision
         uses: actions/checkout@v4
-        with:
-          ref: feat/application-foundation
 
       - name: Set up Python
         uses: actions/setup-python@v5
