@@ -40,18 +40,18 @@ const serviceItems = [
 ];
 
 const tripTypes = [
-  ["01", "Romance & couples", "Thoughtful breaks for two, from quiet retreats to shared adventures."],
-  ["02", "Family & togetherness", "Time away designed around family moments and different ages."],
-  ["03", "Wellness & rejuvenation", "Space to slow down, recharge and focus on wellbeing."],
-  ["04", "Adventure & exploration", "Outdoor experiences, road trips and new places to discover."],
-  ["05", "Heritage & culture", "Get closer to local stories, traditions, food and cultural experiences."],
-  ["06", "Business Class", "Leisure-first social getaways with room to connect and network."],
-  ["07", "Friends & group escapes", "Shared experiences for friends, communities and organised groups."],
-  ["08", "Luxury & exclusive escapes", "Special-occasion stays and elevated experiences."],
-  ["09", "Seasonal & holiday specials", "Getaway inspiration for changing seasons and holiday periods."],
-  ["10", "Solo travel & self-discovery", "Make room for independence, reflection and discovery."],
-  ["11", "Family homes & smart stays", "Discover home-style stays and accommodation suited to your trip."],
-  ["12", "Road trips & discovery", "Flexible journeys that make the route part of the experience."],
+  { number: "01", title: "Romance & couples", text: "Thoughtful breaks for two, from quiet retreats to shared adventures.", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85", alt: "Couple enjoying a romantic moment outdoors", position: "center 48%" },
+  { number: "02", title: "Family & togetherness", text: "Time away designed around family moments and different ages.", image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85", alt: "Family spending quality time together", position: "center 45%" },
+  { number: "03", title: "Wellness & rejuvenation", text: "Space to slow down, recharge and focus on wellbeing.", image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85", alt: "Peaceful spa and wellness retreat", position: "center 50%" },
+  { number: "04", title: "Adventure & exploration", text: "Outdoor experiences, road trips and new places to discover.", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85", alt: "Mountain landscape for an outdoor adventure", position: "center 50%" },
+  { number: "05", title: "Heritage & culture", text: "Get closer to local stories, traditions, food and cultural experiences.", image: "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=85", alt: "Historic architecture and cultural heritage", position: "center 50%" },
+  { number: "06", title: "Business Class", text: "Leisure-first social getaways with room to connect and network.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85", alt: "Modern lounge space for connection and networking", position: "center 50%" },
+  { number: "07", title: "Friends & group escapes", text: "Shared experiences for friends, communities and organised groups.", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85", alt: "Friends enjoying time together outdoors", position: "center 45%" },
+  { number: "08", title: "Luxury & exclusive escapes", text: "Special-occasion stays and elevated experiences.", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85", alt: "Luxury resort swimming pool", position: "center 50%" },
+  { number: "09", title: "Seasonal & holiday specials", text: "Getaway inspiration for changing seasons and holiday periods.", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85", alt: "Scenic landscape in a beautiful travel season", position: "center 50%" },
+  { number: "10", title: "Solo travel & self-discovery", text: "Make room for independence, reflection and discovery.", image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=85", alt: "A solo traveller exploring a scenic destination", position: "center 50%" },
+  { number: "11", title: "Family homes & smart stays", text: "Discover home-style stays and accommodation suited to your trip.", image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=85", alt: "Welcoming holiday home surrounded by greenery", position: "center 50%" },
+  { number: "12", title: "Road trips & discovery", text: "Flexible journeys that make the route part of the experience.", image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=85", alt: "Open road winding through a scenic landscape", position: "center 50%" },
 ];
 
 function Shell({ children, current }: { children: ReactNode; current: PageKey }) {
@@ -131,7 +131,7 @@ function ServicesPage() {
 }
 
 function TripsPage() {
-  return <><section className="site-pages-intro"><p className="site-pages-eyebrow">12 WAYS TO GET AWAY</p><h2>Find the escape that fits your moment.</h2><p>These are experience categories, not currently available departures. Confirmed trips, dates, inclusions, prices and booking terms will be published when verified.</p></section><section className="site-pages-trip-grid">{tripTypes.map(([number,title,text])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p><a href="/account/">Plan around this <ArrowRight size={15}/></a></article>)}</section><section className="site-pages-note"><ShieldCheck size={22}/><div><h2>Clear details before you book.</h2><p>When an organised trip or provider offer is published, its dates, inclusions, price, availability, cancellation terms and payment schedule should be shown before acceptance. No live departure is being advertised on this page.</p></div></section></>;
+  return <><section className="site-pages-intro"><p className="site-pages-eyebrow">12 WAYS TO GET AWAY</p><h2>Find the escape that fits your moment.</h2><p>These are experience categories, not currently available departures. Confirmed trips, dates, inclusions, prices and booking terms will be published when verified.</p></section><section className="site-pages-trip-grid">{tripTypes.map(({number,title,text,image,alt,position})=><article key={number} style={{ backgroundImage: `linear-gradient(180deg,rgba(7,25,43,.12) 0%,rgba(7,25,43,.78) 48%,rgba(7,25,43,.94) 100%),url("${image}")`, backgroundPosition: `center, ${position}` }}><span>{number}</span><h3>{title}</h3><p>{text}</p><a href="/account/">Plan around this <ArrowRight size={15}/></a></article>)}</section><section className="site-pages-note"><ShieldCheck size={22}/><div><h2>Clear details before you book.</h2><p>When an organised trip or provider offer is published, its dates, inclusions, price, availability, cancellation terms and payment schedule should be shown before acceptance. No live departure is being advertised on this page.</p></div></section></>;
 }
 
 function ContactPage() {
