@@ -62,7 +62,6 @@ class PasswordResetConfirmView(APIView):
             return Response({"detail": "This password reset link is invalid or has expired."}, status=status.HTTP_400_BAD_REQUEST)
         if not default_token_generator.check_token(user, token):
             return Response({"detail": "This password reset link is invalid or has expired."}, status=status.HTTP_400_BAD_REQUEST)
-        password_validator = serializers.CharField(write_only=True)
         try:
             from django.contrib.auth.password_validation import validate_password
             validate_password(password, user=user)
