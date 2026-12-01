@@ -137,6 +137,7 @@ export default function CustomerAccount() {
           <label>Email address<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label>
           <label>Password<input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={8} value={password} onChange={e=>setPassword(e.target.value)} required/></label>
           {mode === "register" && <label>Confirm password<input type="password" autoComplete="new-password" minLength={8} value={passwordConfirm} onChange={e=>setPasswordConfirm(e.target.value)} required/></label>}
+          {mode === "login" && <p className="account-forgot"><a href="/forgot-password">Forgot password?</a></p>}
           <button className="account-submit" disabled={busy}>{busy ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"} <ArrowRight size={17}/></button>
           <p className="account-switch">{mode === "login" ? "New to XGetawaySX?" : "Already have an account?"} <button type="button" onClick={()=>{setMode(mode === "login" ? "register" : "login");setError("");setNotice("");}}> {mode === "login" ? "Create an account" : "Sign in"}</button></p>
           <p className="account-legal">By creating an account, you agree to use XGetawaySX responsibly. Terms and privacy information will be presented before public launch.</p>
