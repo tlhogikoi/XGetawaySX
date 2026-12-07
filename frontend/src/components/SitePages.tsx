@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Compass, Globe2, Heart, HeartHandshake, Mail, Palette, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
+import ContactEnquiryForm from "./ContactEnquiryForm";
 import "./site-pages.css";
 
 type PageKey = "about" | "services" | "trips" | "contact";
@@ -135,7 +136,7 @@ function TripsPage() {
 }
 
 function ContactPage() {
-  return <><section className="site-pages-contact-grid"><article><div><Compass size={23}/></div><p className="site-pages-eyebrow">TRAVELLER ENQUIRIES</p><h2>Planning a getaway?</h2><p>Start with an account to keep your trip ideas and enquiries together as the platform develops.</p><a className="site-pages-primary" href="/account/">Go to customer account <ArrowRight size={16}/></a></article><article><div><HeartHandshake size={23}/></div><p className="site-pages-eyebrow">PARTNER ENQUIRIES</p><h2>Work with us.</h2><p>Tourism businesses and family hosts can begin through the partner onboarding pathway. Submissions are subject to verification and review.</p><a className="site-pages-primary" href="/partner/onboarding/">Partner onboarding <ArrowRight size={16}/></a></article><article><div><Mail size={23}/></div><p className="site-pages-eyebrow">GENERAL ENQUIRIES</p><h2>Have a question?</h2><p>For general questions, use the customer account pathway or partner onboarding route so your enquiry reaches the appropriate workflow.</p><a className="site-pages-text-link" href="/">Return to the home page <ArrowRight size={15}/></a></article></section><p className="site-pages-contact-footnote">A dedicated contact inbox and live concierge channel will be added after the relevant service details have been confirmed.</p></>;
+  return <><section className="site-pages-contact-grid"><article><div><Compass size={23}/></div><p className="site-pages-eyebrow">TRAVELLER ENQUIRIES</p><h2>Planning a getaway?</h2><p>Tell us what you have in mind and our team can help you take the next step.</p></article><article><div><HeartHandshake size={23}/></div><p className="site-pages-eyebrow">PARTNER ENQUIRIES</p><h2>Work with us.</h2><p>Tourism businesses and family hosts can enquire about joining the XGetawaySX provider network.</p><a className="site-pages-text-link" href="/partner/onboarding/">Explore partner onboarding <ArrowRight size={15}/></a></article><article><div><Mail size={23}/></div><p className="site-pages-eyebrow">GENERAL ENQUIRIES</p><h2>Here to help.</h2><p>Send your question through the secure enquiry form and it will be directed to our team.</p><a className="site-pages-text-link" href="mailto:info@courtesydesignssoluxions.co.za">Email our team <ArrowRight size={15}/></a></article></section><ContactEnquiryForm/></>;
 }
 
 export default function SitePages() {
