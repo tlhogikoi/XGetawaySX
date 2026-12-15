@@ -8,8 +8,8 @@ type Props = {
 };
 
 export default function VoiceoverFallback({
-  narrationSrc = "/audio/xgetawaysx-voiceover.mp3",
-  musicSrc = "/audio/xgetawaysx-ambience.mp3",
+  narrationSrc = "https://resource2.heygen.ai/text_to_speech/35fe7f979ea442df8ad60f646cb3cf90/5b80f77e671848498b1bf2ab28bfacf8/id=3f9ae3bd5792412399d98d97afc945df.wav",
+  musicSrc = "",
 }: Props) {
   const narrationRef = useRef<HTMLAudioElement>(null);
   const musicRef = useRef<HTMLAudioElement>(null);
@@ -104,7 +104,7 @@ export default function VoiceoverFallback({
   return (
     <div className="voiceover-experience" aria-live="polite">
       <audio ref={narrationRef} src={narrationSrc} preload="auto" playsInline />
-      <audio ref={musicRef} src={musicSrc} preload="none" loop playsInline />
+      {musicSrc && <audio ref={musicRef} src={musicSrc} preload="none" loop playsInline />}
       {needsGesture && !unavailable && (
         <div className="voiceover-enable">
           <span className="voiceover-enable-copy">Take in the journey with sound.</span>
