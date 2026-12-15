@@ -17,6 +17,7 @@ import WishlistPage from "./components/WishlistPage";
 import PrivacyCentre from "./components/PrivacyCentre";
 import "./components/destination-explorer.css";
 import { ArrowRight, Compass, Globe2, Heart, MapPin } from "lucide-react";
+import VoiceoverFallback from "./components/VoiceoverFallback";
 
 const categories = [
   { title: "Romance & Couples", text: "Make time for two.", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85", position: "center 48%" },
@@ -111,6 +112,7 @@ function HeroSlideshow() {
           {paused ? "PLAY" : "PAUSE"}
         </button>
       </div>
+      <VoiceoverFallback />
       <div className="hero-foot"><span>TRAVEL THROUGH US.</span><span>DISCOVER. ESCAPE. EXPERIENCE.</span></div>
     </section>
   );
