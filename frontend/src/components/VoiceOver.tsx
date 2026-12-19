@@ -159,7 +159,11 @@ export default function VoiceOver() {
   };
 
   return (
-    <aside className="voice-over-control" aria-label="Landing page narration">
+    <aside
+      className={`voice-over-control${position ? " voice-over-positioned" : ""}`}
+      aria-label="Landing page narration"
+      style={position ? { left: position.x, top: position.y, right: "auto" } : undefined}
+    >
       <audio ref={audioRef} src={APPROVED_NARRATION} preload="auto" playsInline />
       <div\n        className="voice-over-drag-handle"\n        onPointerDown={startDrag}\n        onPointerMove={moveDrag}\n        onPointerUp={stopDrag}\n        onPointerCancel={stopDrag}\n        title="Drag to move these controls"\n        aria-label="Drag to move narration controls"\n      >\n        <span className="voice-over-label">BEYOND THE DESTINATION</span>\n        <span className="voice-over-move-hint" aria-hidden="true">⠿ MOVE</span>\n      </div>
       {needsGesture && !unavailable && (
