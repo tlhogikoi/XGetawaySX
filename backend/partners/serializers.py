@@ -515,6 +515,7 @@ from .models import OrganisedTrip, TripRegistration
 
 
 class OrganisedTripPublicSerializer(serializers.ModelSerializer):
+    registration_open = serializers.SerializerMethodField()
     travellers_joined = serializers.SerializerMethodField()
     spaces_remaining = serializers.SerializerMethodField()
 
