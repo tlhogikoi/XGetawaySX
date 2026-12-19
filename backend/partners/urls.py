@@ -31,7 +31,7 @@ urlpatterns = [
     path("destinations/<slug:slug>/", PublicDestinationDetailView.as_view(), name="public-destination-detail"),
     path("collections/", PublicExperienceCollectionListView.as_view(), name="public-experience-collections"),
     path("collections/<slug:slug>/", PublicExperienceCollectionDetailView.as_view(), name="public-experience-collection-detail"),
-    path("trips/", TripPlanListCreateView.as_view(), name="trip-plan-list-create"),
+    path("organised-trips/", PublicOrganisedTripListView.as_view(), name="public-organised-trips"),\n    path("organised-trips/registrations/", TripRegistrationListCreateView.as_view(), name="trip-registration-list-create"),\n    path("organised-trips/registrations/<int:pk>/", TripRegistrationDetailView.as_view(), name="trip-registration-detail"),\n    path("trips/", TripPlanListCreateView.as_view(), name="trip-plan-list-create"),
     path("trips/<int:pk>/", TripPlanDetailView.as_view(), name="trip-plan-detail"),
     path("trips/<int:pk>/items/", TripPlanItemCreateView.as_view(), name="trip-plan-item-create"),
     path("trips/<int:pk>/items/<int:item_id>/", TripPlanItemDetailView.as_view(), name="trip-plan-item-detail"),
