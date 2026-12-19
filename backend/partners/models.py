@@ -754,3 +754,75 @@ class PartnerVerificationDocument(models.Model):
 
     def __str__(self):
         return f"{self.get_document_type_display()} — verification {self.submission_id}"
+
+
+class OrganisedTrip(models.Model):
+    """An administrator-managed, bookable group departure."""
+
+    title = models.CharField(max_length=180)
+    slug = models.SlugField(max_length=200, unique=True)
+    tagline = models.CharField(max_length=240, blank=True)
+    description = models.TextField()
+    destination = models.CharField(max_length=180)
+    province = models.CharField(max_length=100, blank=True)
+    country = models.CharField(max_length=100, default="South Africa")
+    start_date = models.DateField()
+    end_date = models.DateField()
+    meeting_point = models.CharField(max_length=240, blank=True)
+    image_url = models.URLField(blank=True)
+    price_per_person = models.DecimalField(max_digits=12, decimal_places=2, validators=[MinValueValidator(0)])
+    currency = models.CharField(max_length=3, default="ZAR")
+    capacity = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
+    minimum_group_size = models.PositiveSmallIntegerField(default=1, validators=[MinValueValidator(1)])
+    registration_deadline = models.DateField(null=True, blank=True)
+    is_published = models.BooleanField(default=False)
+    registration_open = models.BooleanField(default=False)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="created_organised_trips",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("start_date", "title")
+        indexes = [
+            models.Index(fields=("is_published", "registration_open", "start_date"), name="org_trip_public_idx"),
+        ]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(end_date__gte=models.F("start_date")), name="org_trip_dates_valid"),
+            models.CheckConstraint(condition=models.Q(capacity__gte=models.F("minimum_group_size")), name="org_trip_capacity_min"),
+        ]
+
+    def __str__(self):
+        return f"{self.title} — {self.start_date}"
+
+
+class TripRegistration(models.Model):
+    class Status(models.TextChoices):
+        REQUESTED = "requested", "Registration requested"
+        CONFIRMED = "confirmed", "Confirmed"
+        CANCELLED = "cancelled", "Cancelled"
+
+    trip = models.ForeignKey(OrganisedTrip, on_delete=models.PROTECT, related_name="registrations")
+    traveller = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="organised_trip_registrations"
+    )
+    party_size = models.PositiveSmallIntegerField(default=1, validators=[MinValueValidator(1)])
+    introduction = models.CharField(max_length=500, blank=True)
+    interests = models.CharField(max_length=300, blank=True)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.REQUESTED)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+        constraints = [
+            models.UniqueConstraint(fields=("trip", "traveller"), name="uniq_trip_traveller"),
+        ]
+        indexes = [
+            models.Index(fields=("trip", "status"), name="trip_reg_status_idx"),
+        ]
+
+    def __str__(self):
+        return f"{self.traveller} — {self.trip.title}"
