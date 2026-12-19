@@ -148,11 +148,11 @@ export default function App() {
         <a className="nav-cta" href="/account">My account <ArrowRight size={16} /></a>
       </header>
       <HeroSlideshow />
-      <SocialTravelPromotion />
       <section className="intro-section" id="about">
         <div><p className="eyebrow">A DIFFERENT WAY TO GET AWAY</p><h2>Find the place.<br />Make the story.</h2></div>
         <p className="intro-copy">Discover destinations, accommodation and experiences. Plan your own escape or let XGetawaySX help shape a getaway around what matters to you.</p>
       </section>
+      <SocialTravelPromotion />
       <section className="category-section" id="trips">
         <div className="section-heading"><div><p className="eyebrow">FIND YOUR KIND OF ESCAPE</p><h2>Explore by experience</h2></div><a href="/account">Start planning <ArrowRight size={16} /></a></div>
         <div className="category-grid">{categories.map((category,index)=><a className="category-card" key={category.title} href="/trips/" aria-label={`Explore ${category.title} getaways`} style={{ backgroundImage: `linear-gradient(180deg,rgba(7,25,43,.12) 0%,rgba(7,25,43,.22) 34%,rgba(7,25,43,.88) 100%),url("${category.image}")`, backgroundPosition: `center, ${category.position}` }}><span className="category-number">{String(index+1).padStart(2,"0")} <span>GETAWAY STYLE</span></span><div className="category-card-copy"><h3>{category.title}</h3><p>{category.text}</p></div><span className="category-arrow"><ArrowRight size={18}/></span></a>)}</div>
