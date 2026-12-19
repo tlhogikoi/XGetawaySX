@@ -1,0 +1,31 @@
+.voice-over-control {
+  position: fixed;
+  z-index: 40;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(260px, calc(100vw - 40px));
+  padding: 13px 15px;
+  color: #f7f5ef;
+  background: rgba(7, 25, 43, .94);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 14px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.24);
+  backdrop-filter: blur(12px);
+}
+.voice-over-label { font-size: 9px; letter-spacing: .18em; font-weight: 700; opacity: .76; }
+.voice-over-actions { display: flex; align-items: center; gap: 8px; }
+.voice-over-actions button {
+  appearance: none; border: 1px solid rgba(255,255,255,.42); border-radius: 999px;
+  background: #f4efe5; color: #102b40; padding: 9px 13px; font: inherit;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.voice-over-actions .voice-over-stop { color: #f7f5ef; background: transparent; }
+.voice-over-status { font-size: 10px; opacity: .78; }
+@media (max-width: 600px) {
+  .voice-over-control { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; min-width: 190px; padding: 10px 12px; }
+  .voice-over-label { font-size: 8px; }
+  .voice-over-actions button { padding: 8px 11px; }
+}
