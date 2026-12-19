@@ -15,6 +15,61 @@ export default function VoiceOver() {
   const [needsGesture, setNeedsGesture] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [volume, setVolume] = useState(1);
+  const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
+  const dragOffset = useRef({ x: 0, y: 0 });
+  const dragging = useRef(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("xgetawaysx-voiceover-position");
+      if (saved) {
+        const parsed = JSON.parse(saved) as { x?: number; y?: number };
+        if (typeof parsed.x === "number" && typeof parsed.y === "number") {
+          setPosition({
+            x: Math.max(8, Math.min(parsed.x, window.innerWidth - 80)),
+            y: Math.max(8, Math.min(parsed.y, window.innerHeight - 80)),
+          });
+        }
+      }
+    } catch {
+      // Ignore unavailable storage or invalid saved coordinates.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!position) return;
+    try {
+      window.localStorage.setItem("xgetawaysx-voiceover-position", JSON.stringify(position));
+    } catch {
+      // The control remains movable even when storage is unavailable.
+    }
+  }, [position]);
+
+  const startDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    const panel = event.currentTarget.parentElement;
+    if (!panel) return;
+    const rect = panel.getBoundingClientRect();
+    dragOffset.current = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    dragging.current = true;
+    setPosition({ x: rect.left, y: rect.top });
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  };
+
+  const moveDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return;
+    const panel = event.currentTarget.parentElement;
+    if (!panel) return;
+    const maxX = Math.max(8, window.innerWidth - panel.offsetWidth - 8);
+    const maxY = Math.max(8, window.innerHeight - panel.offsetHeight - 8);
+    setPosition({
+      x: Math.max(8, Math.min(event.clientX - dragOffset.current.x, maxX)),
+      y: Math.max(8, Math.min(event.clientY - dragOffset.current.y, maxY)),
+    });
+  };
+
+  const stopDrag = () => { dragging.current = false; };
 
   const playNarration = async () => {
     const audio = audioRef.current;
@@ -106,7 +161,7 @@ export default function VoiceOver() {
   return (
     <aside className="voice-over-control" aria-label="Landing page narration">
       <audio ref={audioRef} src={APPROVED_NARRATION} preload="auto" playsInline />
-      <span className="voice-over-label">BEYOND THE DESTINATION</span>
+      <div\n        className="voice-over-drag-handle"\n        onPointerDown={startDrag}\n        onPointerMove={moveDrag}\n        onPointerUp={stopDrag}\n        onPointerCancel={stopDrag}\n        title="Drag to move these controls"\n        aria-label="Drag to move narration controls"\n      >\n        <span className="voice-over-label">BEYOND THE DESTINATION</span>\n        <span className="voice-over-move-hint" aria-hidden="true">⠿ MOVE</span>\n      </div>
       {needsGesture && !unavailable && (
         <p className="voice-over-prompt">Tap to hear the journey.</p>
       )}
