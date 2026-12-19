@@ -113,6 +113,7 @@ export default function CustomerAccount() {
         <div className="account-workspace-links"><a href="/wishlist/">My wishlist <ArrowRight size={15}/></a><a href="/privacy-centre/">Privacy Centre <ArrowRight size={15}/></a>{account.role === "partner" && <a href="/partner/onboarding">Partner verification <ArrowRight size={15}/></a>}{account.is_staff && <a href="/staff/partner/onboarding">Staff verification queue <ArrowRight size={15}/></a>}</div>
       </section>
       <SocialTravelPromotion />
+      <GroupTrips mode="my" accessToken={tokens.access}/>
       <TripPlanner accessToken={tokens.access}/>
       <PartnerQuoteWorkspace accessToken={tokens.access}/>
       <PartnerPaymentScheduleWorkspace accessToken={tokens.access}/>
