@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { ArrowRight, BookOpen, Compass, Globe2, Heart, HeartHandshake, Mail, Palette, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
+import GroupTrips from "./GroupTrips";
 import "./site-pages.css";
 
 type PageKey = "about" | "services" | "trips" | "contact";
@@ -131,7 +132,7 @@ function ServicesPage() {
 }
 
 function TripsPage() {
-  return <><section className="site-pages-intro"><p className="site-pages-eyebrow">12 WAYS TO GET AWAY</p><h2>Find the escape that fits your moment.</h2><p>These are experience categories, not currently available departures. Confirmed trips, dates, inclusions, prices and booking terms will be published when verified.</p></section><section className="site-pages-trip-grid">{tripTypes.map(({number,title,text,image,alt,position})=><article key={number} aria-label={alt} style={{ backgroundImage: `linear-gradient(180deg,rgba(7,25,43,.12) 0%,rgba(7,25,43,.78) 48%,rgba(7,25,43,.94) 100%),url("${image}")`, backgroundPosition: `center, ${position}` }}><span>{number}</span><h3>{title}</h3><p>{text}</p><a href="/account/">Plan around this <ArrowRight size={15}/></a></article>)}</section><section className="site-pages-note"><ShieldCheck size={22}/><div><h2>Clear details before you book.</h2><p>When an organised trip or provider offer is published, its dates, inclusions, price, availability, cancellation terms and payment schedule should be shown before acceptance. No live departure is being advertised on this page.</p></div></section></>;
+  return <><section className="site-pages-intro"><p className="site-pages-eyebrow">12 WAYS TO GET AWAY</p><h2>Find the escape that fits your moment.</h2><p>Browse confirmed organised departures above, then explore the wider range of getaway experiences we are building.</p></section><GroupTrips /><section className="site-pages-trip-grid">{tripTypes.map(({number,title,text,image,alt,position})=><article key={number} aria-label={alt} style={{ backgroundImage: `linear-gradient(180deg,rgba(7,25,43,.12) 0%,rgba(7,25,43,.78) 48%,rgba(7,25,43,.94) 100%),url("${image}")`, backgroundPosition: `center, ${position}` }}><span>{number}</span><h3>{title}</h3><p>{text}</p><a href="/account/">Plan around this <ArrowRight size={15}/></a></article>)}</section><section className="site-pages-note"><ShieldCheck size={22}/><div><h2>Travel with confidence.</h2><p>Each published departure displays its dates, price, group capacity and registration availability. Registration requests are linked to your account, and traveller identities are never displayed on public trip listings.</p></div></section></>;
 }
 
 function ContactPage() {

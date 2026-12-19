@@ -8,6 +8,7 @@ import GalleryEditorialDashboard from "./components/GalleryEditorialDashboard";
 import PartnerDiscovery from "./components/PartnerDiscovery";
 import DestinationExplorer from "./components/DestinationExplorer";
 import HomeDestinationPreview from "./components/HomeDestinationPreview";
+import SocialTravelPromotion from "./components/SocialTravelPromotion";
 import CustomerAccount from "./components/CustomerAccount";
 import PasswordResetPage from "./components/PasswordResetPage";
 import PartnerVerificationWorkspace from "./components/PartnerVerificationWorkspace";
@@ -147,6 +148,7 @@ export default function App() {
         <a className="nav-cta" href="/account">My account <ArrowRight size={16} /></a>
       </header>
       <HeroSlideshow />
+      <SocialTravelPromotion />
       <section className="intro-section" id="about">
         <div><p className="eyebrow">A DIFFERENT WAY TO GET AWAY</p><h2>Find the place.<br />Make the story.</h2></div>
         <p className="intro-copy">Discover destinations, accommodation and experiences. Plan your own escape or let XGetawaySX help shape a getaway around what matters to you.</p>

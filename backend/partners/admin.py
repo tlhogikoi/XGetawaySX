@@ -309,3 +309,38 @@ class PartnerVerificationDocumentAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+from .models import OrganisedTrip, TripRegistration
+
+
+@admin.register(OrganisedTrip)
+class OrganisedTripAdmin(admin.ModelAdmin):
+    list_display = (
+        "title", "destination", "start_date", "end_date", "price_per_person",
+        "currency", "capacity", "is_published", "registration_open",
+    )
+    list_filter = ("is_published", "registration_open", "country", "province", "start_date")
+    search_fields = ("title", "destination", "province", "description")
+    prepopulated_fields = {"slug": ("title",)}
+    readonly_fields = ("created_at", "updated_at")
+    fieldsets = (
+        ("Trip details", {"fields": ("title", "slug", "tagline", "description", "image_url")}),
+        ("Destination & dates", {"fields": ("destination", "province", "country", "start_date", "end_date", "meeting_point")}),
+        ("Pricing & capacity", {"fields": ("price_per_person", "currency", "capacity", "minimum_group_size", "registration_deadline")}),
+        ("Publication", {"fields": ("is_published", "registration_open", "created_by")}),
+        ("Audit", {"fields": ("created_at", "updated_at")}),
+    )
+
+    def save_model(self, request, obj, form, change):
+        if not obj.created_by_id:
+            obj.created_by = request.user
+        super().save_model(request, obj, form, change)
+
+
+@admin.register(TripRegistration)
+class TripRegistrationAdmin(admin.ModelAdmin):
+    list_display = ("trip", "traveller", "party_size", "status", "created_at")
+    list_filter = ("status", "trip", "created_at")
+    search_fields = ("trip__title", "traveller__email", "traveller__first_name", "traveller__last_name")
+    readonly_fields = ("trip", "traveller", "party_size", "introduction", "interests", "created_at", "updated_at")
