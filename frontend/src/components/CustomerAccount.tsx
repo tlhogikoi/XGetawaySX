@@ -3,6 +3,7 @@ import { ArrowRight, LogIn, UserPlus, ShieldCheck, LogOut } from "lucide-react";
 import ReservationWorkspace from "./ReservationWorkspace";
 import CustomerPaymentsWorkspace from "./CustomerPaymentsWorkspace";
 import TripPlanner from "./TripPlanner";
+import GroupTrips from "./GroupTrips";
 import SocialTravelPromotion from "./SocialTravelPromotion";
 import PartnerQuoteWorkspace from "./PartnerQuoteWorkspace";
 import PartnerPaymentScheduleWorkspace from "./PartnerPaymentScheduleWorkspace";
