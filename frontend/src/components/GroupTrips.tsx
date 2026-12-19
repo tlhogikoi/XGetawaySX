@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, CalendarDays, MapPin, UsersRound, UserRoundPlus, X } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin, UsersRound, X } from "lucide-react";
 import "./group-trips.css";
 
 type Trip = {
