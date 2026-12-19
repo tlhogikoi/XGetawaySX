@@ -509,3 +509,48 @@ class ReservationNotificationSerializer(serializers.ModelSerializer):
 
 class ReservationQuoteDecisionSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=(ReservationQuote.Status.ACCEPTED, ReservationQuote.Status.DECLINED))
+
+
+from .models import OrganisedTrip, TripRegistration
+
+
+class OrganisedTripPublicSerializer(serializers.ModelSerializer):
+    travellers_joined = serializers.SerializerMethodField()
+    spaces_remaining = serializers.SerializerMethodField()
+
+    class Meta:
+        model = OrganisedTrip
+        fields = (
+            "id", "title", "slug", "tagline", "description", "destination",
+            "province", "country", "start_date", "end_date", "meeting_point",
+            "image_url", "price_per_person", "currency", "capacity",
+            "minimum_group_size", "registration_deadline", "registration_open",
+            "travellers_joined", "spaces_remaining",
+        )
+        read_only_fields = fields
+
+    def get_travellers_joined(self, obj):
+        return sum(
+            row["party_size"]
+            for row in obj.registrations.filter(
+                status__in=(TripRegistration.Status.REQUESTED, TripRegistration.Status.CONFIRMED)
+            ).values("party_size")
+        )
+
+    def get_spaces_remaining(self, obj):
+        return max(0, obj.capacity - self.get_travellers_joined(obj))
+
+
+class TripRegistrationCreateSerializer(serializers.Serializer):
+    party_size = serializers.IntegerField(min_value=1, max_value=12, default=1)
+    introduction = serializers.CharField(required=False, allow_blank=True, max_length=500)
+    interests = serializers.CharField(required=False, allow_blank=True, max_length=300)
+
+
+class TripRegistrationSerializer(serializers.ModelSerializer):
+    trip = OrganisedTripPublicSerializer(read_only=True)
+
+    class Meta:
+        model = TripRegistration
+        fields = ("id", "trip", "party_size", "introduction", "interests", "status", "created_at", "updated_at")
+        read_only_fields = fields
