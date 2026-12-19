@@ -2146,3 +2146,118 @@ class PartnerVerificationDocumentDownloadView(APIView):
         response["Cache-Control"] = "private, no-store"
         response["X-Content-Type-Options"] = "nosniff"
         return response
+
+
+from .models import OrganisedTrip, TripRegistration
+from .serializers import (
+    OrganisedTripPublicSerializer, TripRegistrationCreateSerializer,
+    TripRegistrationSerializer,
+)
+
+
+class PublicOrganisedTripListView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        trips = OrganisedTrip.objects.filter(
+            is_published=True,
+            start_date__gte=timezone.localdate(),
+        ).order_by("start_date")
+        destination = request.query_params.get("destination", "").strip()[:100]
+        if destination:
+            trips = trips.filter(destination__icontains=destination)
+        return Response(OrganisedTripPublicSerializer(trips, many=True).data)
+
+
+class TripRegistrationListCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        registrations = TripRegistration.objects.filter(
+            traveller=request.user
+        ).select_related("trip").order_by("-created_at")
+        return Response(TripRegistrationSerializer(registrations, many=True).data)
+
+    def post(self, request):
+        from django.db import transaction
+        from django.db.models import Sum
+        from rest_framework.exceptions import NotFound
+
+        serializer = TripRegistrationCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        trip_id = request.data.get("trip_id")
+        if not str(trip_id or "").isdigit():
+            raise ValidationError({"trip_id": "Choose a valid organised trip."})
+
+        with transaction.atomic():
+            try:
+                trip = OrganisedTrip.objects.select_for_update().get(
+                    pk=int(trip_id), is_published=True
+                )
+            except OrganisedTrip.DoesNotExist:
+                raise NotFound("This organised trip is not available.")
+
+            today = timezone.localdate()
+            if not trip.registration_open:
+                raise ValidationError({"trip": "Registration is currently closed for this trip."})
+            if trip.start_date <= today:
+                raise ValidationError({"trip": "Registration is no longer available for this departure."})
+            if trip.registration_deadline and trip.registration_deadline < today:
+                raise ValidationError({"trip": "The registration deadline has passed."})
+
+            existing = TripRegistration.objects.select_for_update().filter(
+                trip=trip, traveller=request.user
+            ).first()
+            if existing and existing.status != TripRegistration.Status.CANCELLED:
+                raise ValidationError({"trip": "You already have an active registration for this trip."})
+
+            party_size = serializer.validated_data["party_size"]
+            booked = trip.registrations.filter(
+                status__in=(TripRegistration.Status.REQUESTED, TripRegistration.Status.CONFIRMED)
+            ).aggregate(total=Sum("party_size"))["total"] or 0
+            if booked + party_size > trip.capacity:
+                remaining = max(0, trip.capacity - booked)
+                raise ValidationError({"party_size": f"Only {remaining} spaces remain."})
+
+            values = {
+                "party_size": party_size,
+                "introduction": serializer.validated_data.get("introduction", ""),
+                "interests": serializer.validated_data.get("interests", ""),
+                "status": TripRegistration.Status.REQUESTED,
+            }
+            if existing:
+                for key, value in values.items():
+                    setattr(existing, key, value)
+                existing.save()
+                registration = existing
+            else:
+                registration = TripRegistration.objects.create(
+                    trip=trip, traveller=request.user, **values
+                )
+
+        return Response(
+            TripRegistrationSerializer(registration).data,
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class TripRegistrationDetailView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, pk):
+        from django.db import transaction
+        from django.db.models import Sum
+        from rest_framework.exceptions import NotFound
+
+        with transaction.atomic():
+            try:
+                registration = TripRegistration.objects.select_for_update().select_related(
+                    "trip"
+                ).get(pk=pk, traveller=request.user)
+            except TripRegistration.DoesNotExist:
+                raise NotFound("Trip registration not found.")
+            if registration.status == TripRegistration.Status.CANCELLED:
+                return Response(TripRegistrationSerializer(registration).data)
+            registration.status = TripRegistration.Status.CANCELLED
+            registration.save(update_fields=["status", "updated_at"])
+        return Response(TripRegistrationSerializer(registration).data)

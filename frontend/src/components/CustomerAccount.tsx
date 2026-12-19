@@ -3,6 +3,8 @@ import { ArrowRight, LogIn, UserPlus, ShieldCheck, LogOut } from "lucide-react";
 import ReservationWorkspace from "./ReservationWorkspace";
 import CustomerPaymentsWorkspace from "./CustomerPaymentsWorkspace";
 import TripPlanner from "./TripPlanner";
+import GroupTrips from "./GroupTrips";
+import SocialTravelPromotion from "./SocialTravelPromotion";
 import PartnerQuoteWorkspace from "./PartnerQuoteWorkspace";
 import PartnerPaymentScheduleWorkspace from "./PartnerPaymentScheduleWorkspace";
 import "./customer-account.css";
@@ -110,6 +112,8 @@ export default function CustomerAccount() {
         <div className="account-trust"><ShieldCheck size={17}/> Your account information and bookings are private to your account.</div>
         <div className="account-workspace-links"><a href="/wishlist/">My wishlist <ArrowRight size={15}/></a><a href="/privacy-centre/">Privacy Centre <ArrowRight size={15}/></a>{account.role === "partner" && <a href="/partner/onboarding">Partner verification <ArrowRight size={15}/></a>}{account.is_staff && <a href="/staff/partner/onboarding">Staff verification queue <ArrowRight size={15}/></a>}</div>
       </section>
+      <SocialTravelPromotion />
+      <GroupTrips mode="my" accessToken={tokens.access}/>
       <TripPlanner accessToken={tokens.access}/>
       <PartnerQuoteWorkspace accessToken={tokens.access}/>
       <PartnerPaymentScheduleWorkspace accessToken={tokens.access}/>
@@ -128,6 +132,7 @@ export default function CustomerAccount() {
           <h1>Make room for<br/><span>more moments.</span></h1>
           <p>Sign in to manage reservation requests, keep track of payments and shape your next escape.</p>
           <div className="account-trust"><ShieldCheck size={17}/> Secure sign-in. Your travel details stay linked to your account.</div>
+          <div className="account-social-travel"><SocialTravelPromotion /></div>
         </div>
         <form className="account-auth-card" onSubmit={submit}>
           <div className="account-auth-heading">{mode === "login" ? <LogIn size={20}/> : <UserPlus size={20}/>}<div><p className="eyebrow">TRAVEL THROUGH US</p><h2>{mode === "login" ? "Welcome back" : "Create your account"}</h2></div></div>
