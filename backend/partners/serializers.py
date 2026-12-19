@@ -529,6 +529,15 @@ class OrganisedTripPublicSerializer(serializers.ModelSerializer):
         )
         read_only_fields = fields
 
+    def get_registration_open(self, obj):
+        from django.utils import timezone
+        today = timezone.localdate()
+        if not obj.registration_open or obj.start_date <= today:
+            return False
+        if obj.registration_deadline and obj.registration_deadline < today:
+            return False
+        return self.get_spaces_remaining(obj) > 0
+
     def get_travellers_joined(self, obj):
         return sum(
             row["party_size"]
