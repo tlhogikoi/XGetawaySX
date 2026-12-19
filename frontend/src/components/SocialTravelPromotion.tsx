@@ -9,7 +9,7 @@ const slides = [
     copy: "Join an organised XGetawaySX experience and meet people who are just as curious about the world as you are.",
     image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85",
     action: "Explore group getaways",
-    href: "/trips/#find-your-circle",
+    href: "/trips/",
     icon: UsersRound,
   },
   {
