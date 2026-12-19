@@ -39,4 +39,6 @@ jobs:
         env:
           API_BASE_URL: ${{ inputs.api_base_url }}
           FRONTEND_BASE_URL: ${{ inputs.frontend_base_url }}
+          VERCEL_API_BYPASS_SECRET: ${{ secrets.VERCEL_API_BYPASS_SECRET }}
+          VERCEL_FRONTEND_BYPASS_SECRET: ${{ secrets.VERCEL_FRONTEND_BYPASS_SECRET }}
         run: python scripts/staging_smoke.py
