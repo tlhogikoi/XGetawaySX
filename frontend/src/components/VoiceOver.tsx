@@ -165,7 +165,18 @@ export default function VoiceOver() {
       style={position ? { left: position.x, top: position.y, right: "auto" } : undefined}
     >
       <audio ref={audioRef} src={APPROVED_NARRATION} preload="auto" playsInline />
-      <div\n        className="voice-over-drag-handle"\n        onPointerDown={startDrag}\n        onPointerMove={moveDrag}\n        onPointerUp={stopDrag}\n        onPointerCancel={stopDrag}\n        title="Drag to move these controls"\n        aria-label="Drag to move narration controls"\n      >\n        <span className="voice-over-label">BEYOND THE DESTINATION</span>\n        <span className="voice-over-move-hint" aria-hidden="true">⠿ MOVE</span>\n      </div>
+      <div
+        className="voice-over-drag-handle"
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={stopDrag}
+        onPointerCancel={stopDrag}
+        title="Drag to move these controls"
+        aria-label="Drag to move narration controls"
+      >
+        <span className="voice-over-label">BEYOND THE DESTINATION</span>
+        <span className="voice-over-move-hint" aria-hidden="true">⠿ MOVE</span>
+      </div>
       {needsGesture && !unavailable && (
         <p className="voice-over-prompt">Tap to hear the journey.</p>
       )}
