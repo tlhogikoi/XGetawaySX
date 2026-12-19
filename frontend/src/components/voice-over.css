@@ -48,3 +48,29 @@
 @media (prefers-reduced-motion: reduce) {
   .voice-over-actions button { transition: none; }
 }
+
+/* Drag handle: supports mouse, touch and stylus without interfering with audio buttons. */
+.voice-over-drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.voice-over-drag-handle:active { cursor: grabbing; }
+.voice-over-move-hint {
+  flex: 0 0 auto;
+  color: #f2b35e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  opacity: .9;
+}
+.voice-over-control.voice-over-positioned {
+  right: auto;
+  bottom: auto;
+}
